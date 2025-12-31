@@ -1,9 +1,9 @@
 # Required Keys
 For single tenant app:  
 On Azure, navigate to App registrations/<your app>, copy tenant ID from Overview  
-AUTHORITY=https://login.microsoftonline.com/\<Directory (tenant) ID\>
+AUTHORITY=https://login.microsoftonline.com/<Directory (tenant) ID\>
 
-On Azure, navigate to App registrations/<your app>, copy Application ID from Overview  
+On Azure, navigate to App registrations/\<your app\>, copy Application ID from Overview  
 CLIENT_ID=\<Application (client) ID\>
 
 On Azure, navigate to App registrations/<your app>/Manage/Certificates & secrets, create a "New client secret", copy the "Value" [You will never be able to view this again]  
