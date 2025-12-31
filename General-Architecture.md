@@ -1,4 +1,4 @@
-## General Tools and Specifications:
+## General Tools and Specifications
 *     User[User Browser]
 *     Flask[Flask App app.py]
 *     Auth[Microsoft Entra ID]
