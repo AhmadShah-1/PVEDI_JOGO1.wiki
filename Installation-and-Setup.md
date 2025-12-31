@@ -30,6 +30,7 @@ Local: Uncomment block of code and replace the Entra Auth in app.py to skip auth
 
 Local: flask run --debug -h localhost -p 5005
 
+
 Production: Ensure App service Authentication block is present
 
 Production: There is no specific .sh file or start command needed, just start the app
