@@ -27,7 +27,6 @@ pip install -r requirements.txt
 5. Run App
 
 Local: Uncomment block of code and replace the Entra Auth in app.py to skip authentication with a test account
-
 Local: flask run --debug -h localhost -p 5005
 
 Production: Ensure App service Authentication block is present
