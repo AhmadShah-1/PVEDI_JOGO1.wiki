@@ -24,7 +24,22 @@
     Flask -->|Stream Response| User
     BlobService -->|Generate SAS URL| AzureBlob
     Flask -->|Serve PDF| User
-
+Question and Answer Flow
+1. User types question and clicks "Ask"
+2. Frontend POSTs to /ask_stream with {"doc_id": "...", "question": "..."}
+3. Backend calls SearchService.search(doc_id, question)
+4. If index not cached locally:
+- Downloads from vectorstores_azureopenai/{doc_id}/ in blob storage
+- Saves to temp_indices/{safe_doc_id}/
+5. Loads FAISS index with Azure OpenAI embeddings
+6. Performs similarity_search_with_score(query, k=5) [Selects top 5 similar results]
+7. Extracts page numbers from metadata (0-indexed → 1-indexed conversion)
+8. Streams response as NDJSON:
+- First: {"type": "meta", "pages": [3,7,12], "pdf_url": "...", "doc_label": "..."}
+- Then: {"type": "token", "content": "**Page 3**:\n[snippet text]\n\n"}
+9. Frontend receives stream:
+- meta event → populates "Relevant Pages" panel, enables PDF viewer
+- token events → appends text to chat bubble incrementally
 
 ## System Architecture
 ### Technology Stack
