@@ -1,5 +1,5 @@
 # Required Keys
-For single tenant app:/n
+For single tenant app:\n
 On Azure, navigate to App registrations/<your app>, copy tenant ID from Overview
 AUTHORITY=https://login.microsoftonline.com/<Directory (tenant) ID>
 
