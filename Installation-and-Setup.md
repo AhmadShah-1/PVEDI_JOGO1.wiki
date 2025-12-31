@@ -8,7 +8,9 @@ Azure Account with:
 
 Installation Steps:
 1. Clone the repository
-`git clone <your-repo-url>`
-`cd PVEDI_JOGO1`
+```
+git clone <your-repo-url>
+cd PVEDI_JOGO1
+```
 2. Create virtual environment
 3. Install Dependencies
