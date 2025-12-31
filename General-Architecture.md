@@ -45,3 +45,33 @@ Azure Services:
 Azure Blob Storage - Document and vector store storage
 Azure OpenAI - Text embeddings for semantic search
 Microsoft Identity Platform - User authentication and authorization
+
+
+### Component Overview:
+Frontend Modules:
+chat.js - Handles user questions, streams responses from /ask_stream, manages chat UI
+pdf_viewer.js - Renders PDFs using PDF.js, handles page navigation, snippet selection
+bookmarks.js - Manages saved snippets and folder organization (localStorage [cookies])
+thought_bubble.js - Canvas drawing tools using Fabric.js
+
+index.html - Main UI with three-column layout (chat/thought bubble | PDF viewer | bookmarks/pages)
+domain_expansion.html - UI for domain expansion route, allowing users to organize images, enter text, highlight, and generate PDFs 
+
+Backend Services:
+app.py - Flask application with routes:
+- / - Main application (requires authentication)
+- /browse_directory - Lists folders and files at a given path
+- /get_pdf_url - Generates SAS URL for PDF viewing
+- /ask_stream - Performs RAG search and streams results
+- /getAToken - OAuth callback handler
+
+storage/blob_service.py - Azure Blob Storage operations:
+- list_directory_contents() - Hierarchical folder/file browsing
+- get_sas_url() - Generates time-limited signed URLs for blob access
+- download_vector_store() - Downloads FAISS indices to local cache
+
+rag/search_service.py - RAG search logic:
+- search() - Downloads index, performs similarity search, returns top-k results
+- get_document_url() - Constructs blob path and generates PDF URL
+
+
