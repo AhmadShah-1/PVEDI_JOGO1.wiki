@@ -1,4 +1,4 @@
-## Tools and Specifications:
+## General Tools and Specifications:
 *     User[User Browser]
 *     Flask[Flask App app.py]
 *     Auth[Microsoft Entra ID]
@@ -9,7 +9,7 @@
 *     FAISS[FAISS Vector Store]
 
 
-## Program Flow
+## Succinct Program Flow
     User -->|Login| Auth
     Auth -->|Authenticated| Flask
     User -->|Browse Documents| Flask
@@ -25,3 +25,23 @@
     BlobService -->|Generate SAS URL| AzureBlob
     Flask -->|Serve PDF| User
 
+
+## System Architecture
+### Technology Stack
+Frontend: 
+HTML/CSS/JS 
+PDF.js for document rendering
+Fabric.js for canvas manipulation
+Modular JavaScript: chat.js, pdf_viewer.js, bookmark.js, etc
+
+Backend: 
+Python 3.10+
+Flask Web framework
+ms-identity-python[flask] for authentication
+LangChain for RAG pipeline
+FAISS (Facebook AI Similarity Search) for vector search
+
+Azure Services:
+Azure Blob Storage - Document and vector store storage
+Azure OpenAI - Text embeddings for semantic search
+Microsoft Identity Platform - User authentication and authorization
